@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["apps/iam", "apps/gateway", "apps/bootstrap", ".config", ".migrations"]
+
+[workspace.dependencies]
+axum = { version = "0.8.8" }
+zod-rs = { version = "1.0.1", features = ["axum"] }
+serde = { version = "1.0.228" }
+serde_json = { version = "1.0.149" }
+argon2 = { version = "0.5.3", features = ["std"] }
+tokio = { version = "1.0", features = ["full"] }
+jsonwebtoken = { version = "10.3.0" }
+chrono = { version = "0.4" }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+anyhow = "1.0"
+sea-orm = { version = "1.1", features = [
+    "sqlx-postgres",
+    "runtime-tokio-rustls",
+    "macros",
+    "with-uuid",
+    "with-chrono",
+] }
+sea-orm-migration = { version = "1.1", features = [
+    "runtime-tokio-rustls",
+    "sqlx-postgres",
+] }
+uuid = { version = "1", features = ["v4", "serde"] }
+dotenvy = "0.15"
+paginator-rs = "0.2.2"
+paginator-utils = "0.2.2"
+paginator-sea-orm = { version = "0.2.2", features = ["sqlx-postgres", "runtime-tokio"] }
+paginator-axum = "0.2.2"
+tower = "0.5"
