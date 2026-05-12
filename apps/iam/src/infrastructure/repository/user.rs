@@ -1,6 +1,6 @@
 use crate::domain::user::entity::{NewUser, User, UserPatch};
 use crate::domain::user::repository::{RepositoryError, UserRepository};
-use crate::infrastructure::repository::entities::user::{
+use crate::infrastructure::repository::models::user::{
     ActiveModel, Column, Entity as UserEntity, Model,
 };
 use chrono::Utc;

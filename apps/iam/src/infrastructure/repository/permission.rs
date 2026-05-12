@@ -1,11 +1,11 @@
 use crate::domain::permission::entity::{NewPermission, Permission, PermissionPatch};
 use crate::domain::permission::repository::PermissionRepository;
 use crate::domain::user::repository::RepositoryError;
-use crate::infrastructure::repository::entities::permission::{
+use crate::infrastructure::repository::models::permission::{
     ActiveModel, Column, Entity as PermissionEntity, Model,
 };
-use crate::infrastructure::repository::entities::role_permission;
-use crate::infrastructure::repository::entities::user_role;
+use crate::infrastructure::repository::models::role_permission;
+use crate::infrastructure::repository::models::user_role;
 use chrono::Utc;
 use paginator_rs::{PaginationParams, PaginatorResponse};
 use paginator_sea_orm::PaginateSeaOrm;
